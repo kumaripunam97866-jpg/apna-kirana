@@ -337,7 +337,8 @@ async function createShop() {
   const owner_name = $("shOwnerName").value.trim();
   let owner_email = $("shEmail").value.trim().toLowerCase();
   const phone = $("shPhone").value.replace(/\D/g, "");
-  let shop_code = slugCode($("shCode").value);
+  let shop_code = slugCode($("shCode").value) || slugCode(name);
+  if (!shop_code) shop_code = "shop-" + Math.random().toString(36).slice(2, 8);
 
   if (name.length < 2) return addErr("Dukaan ka naam likho.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(owner_email)) return addErr("Sahi owner email likho.");
@@ -960,3 +961,26 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("/sw.js").catch(() => {});
   });
 }
+
+// PWA install button
+let deferredInstallPromptAdmin = null;
+const installAppBtnAdmin = document.getElementById("installAppBtn");
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPromptAdmin = e;
+  if (installAppBtnAdmin) installAppBtnAdmin.classList.remove("hidden");
+});
+if (installAppBtnAdmin) {
+  installAppBtnAdmin.addEventListener("click", async () => {
+    if (!deferredInstallPromptAdmin) return;
+    deferredInstallPromptAdmin.prompt();
+    const { outcome } = await deferredInstallPromptAdmin.userChoice;
+    deferredInstallPromptAdmin = null;
+    installAppBtnAdmin.classList.add("hidden");
+    if (outcome === "accepted") toast("App install ho gaya ✓");
+  });
+}
+window.addEventListener("appinstalled", () => {
+  deferredInstallPromptAdmin = null;
+  if (installAppBtnAdmin) installAppBtnAdmin.classList.add("hidden");
+});
