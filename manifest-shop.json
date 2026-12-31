@@ -1,0 +1,14 @@
+{
+  "name": "Apna Kirana Shop",
+  "short_name": "AK Shop",
+  "description": "Apna Kirana shopkeeper panel",
+  "start_url": "/shop.html",
+  "scope": "/shop",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2563eb",
+  "theme_color": "#2563eb",
+  "icons": [
+    { "src": "/icon-shop.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

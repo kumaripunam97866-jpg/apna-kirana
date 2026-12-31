@@ -1,0 +1,14 @@
+{
+  "name": "Apna Kirana Admin",
+  "short_name": "AK Admin",
+  "description": "Apna Kirana platform admin panel",
+  "start_url": "/admin.html",
+  "scope": "/admin",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1e1b4b",
+  "theme_color": "#1e1b4b",
+  "icons": [
+    { "src": "/icon-admin.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
