@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <title>Shopkeeper - Apna Kirana Store</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-shop">
+
+  <!-- Loading -->
+  <div id="loading" class="center-screen">
+    <div class="spinner"></div>
+    <p class="muted">Login check ho raha hai...</p>
+  </div>
+
+  <!-- Login -->
+  <div id="loginScreen" class="login-wrap hidden">
+    <div class="card login-card">
+      <div class="login-logo">🏪</div>
+      <div class="login-title">Shopkeeper Login</div>
+      <div class="login-sub">Apni dukaan yahan se chalao</div>
+      <div class="field">
+        <label class="label" for="loginEmail">Email</label>
+        <input class="input" id="loginEmail" type="email" autocomplete="username" placeholder="dukaan@email.com">
+      </div>
+      <div class="field">
+        <label class="label" for="loginPass">Password</label>
+        <input class="input" id="loginPass" type="password" autocomplete="current-password" placeholder="Password">
+      </div>
+      <div id="loginErr" class="err-box hidden"></div>
+      <button id="loginBtn" class="btn btn-primary btn-block btn-lg" type="button">Login karo</button>
+      <p class="muted center mt12">Password bhool gaye? Admin se naya password lo.</p>
+    </div>
+  </div>
+
+  <!-- First login: naya password -->
+  <div id="changeScreen" class="login-wrap hidden">
+    <div class="card login-card">
+      <div class="login-logo">🔑</div>
+      <div class="login-title">Naya Password banao</div>
+      <div class="login-sub">Pehli baar login hai. Apna naya password daalo.</div>
+      <div class="field">
+        <label class="label" for="newPass">Naya password (min 6 letter)</label>
+        <input class="input" id="newPass" type="password" autocomplete="new-password" placeholder="Naya password">
+      </div>
+      <div class="field">
+        <label class="label" for="newPass2">Dobara likho</label>
+        <input class="input" id="newPass2" type="password" autocomplete="new-password" placeholder="Wahi password dobara">
+      </div>
+      <div id="changeErr" class="err-box hidden"></div>
+      <button id="changeBtn" class="btn btn-primary btn-block btn-lg" type="button">Password save karo</button>
+    </div>
+  </div>
+
+  <!-- Main app -->
+  <div id="app" class="app-shell hidden">
+    <div class="app-top">
+      <div>
+        <h1 id="shopTitle">Dukaan</h1>
+        <span id="shopStatusBadge" class="badge badge-green">Khuli hai</span>
+      </div>
+      <button id="logoutBtn" class="btn btn-ghost btn-sm" type="button">Logout</button>
+    </div>
+
+    <div class="app-body">
+      <section id="tab-orders" class="tabpane"></section>
+      <section id="tab-items" class="tabpane hidden"></section>
+      <section id="tab-sales" class="tabpane hidden"></section>
+      <section id="tab-shop" class="tabpane hidden"></section>
+      <section id="tab-qr" class="tabpane hidden"></section>
+    </div>
+
+    <nav class="bottom-nav">
+      <button type="button" data-tab="orders" class="active"><span class="ico">📥</span>Orders<span id="newOrdersDot" class="dot hidden">0</span></button>
+      <button type="button" data-tab="items"><span class="ico">📦</span>Items</button>
+      <button type="button" data-tab="sales"><span class="ico">📊</span>Sales</button>
+      <button type="button" data-tab="shop"><span class="ico">🏪</span>Shop</button>
+      <button type="button" data-tab="qr"><span class="ico">🔳</span>QR</button>
+    </nav>
+  </div>
+
+  <div id="modalRoot"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script type="module" src="js/shop.js"></script>
+</body>
+</html>
