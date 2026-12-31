@@ -5,15 +5,15 @@
 
 import {
   sb, isConfigured, CATEGORY_HI, CATEGORY_EMOJI, CATEGORIES, money, esc,
-  formatIST, toast, drawQR, customerLink, authErrorMsg,
+  formatIST, toast, drawQR, customerLink, authErrorMsg, waLink,
 } from "./common.js";
 
 const $ = (id) => document.getElementById(id);
 
 const state = {
   user: null,
-  view: "dashboard",
-  kiranaMode: "total",
+  view: "dashboard",     // dashboard | kirana | add | list | manage | catalog
+  kiranaMode: "total",   // total | recent
   shops: [],
   catalog: [],
   listSearch: "",
@@ -116,6 +116,7 @@ async function routeUser(user) {
     return;
   }
 
+  // Data load
   await loadShops();
   await loadCatalog();
 
@@ -362,12 +363,14 @@ async function createShop() {
     }
     if (data?.error) return addErr(data.error);
 
+    // Success
     await loadShops();
     showTempPassword({
       title: "✅ Dukaan ban gayi!",
       shop: data.shop,
       email: data.owner_email,
       password: data.temp_password,
+      phone,
     });
   } catch (e) {
     console.error(e);
@@ -387,7 +390,7 @@ function addErr(msg) {
   errBox.classList.remove("hidden");
 }
 
-function showTempPassword({ title, shop, email, password }) {
+function showTempPassword({ title, shop, email, password, phone }) {
   const formBox = $("addFormBox");
   const result = $("addResult");
   if (formBox) formBox.classList.add("hidden");
@@ -403,6 +406,7 @@ function showTempPassword({ title, shop, email, password }) {
       <div class="pass" id="tempPassText">${esc(password)}</div>
     </div>
     <button type="button" class="btn btn-primary btn-block" id="copyPassBtn">📋 Email + Password copy karo</button>
+    <a class="btn btn-outline btn-block mt8" href="${esc(waLink(phone, `Dukaan: ${shop.name}\nShop code: ${shop.shop_code}\nLogin email: ${email}\nTemporary password: ${password}\n\nPehli baar login karke naya password set karna hai.\nCustomer link: ${customerLink(shop.shop_code)}`))}" target="_blank" rel="noopener">💬 WhatsApp pe bhej do</a>
     <p class="note-box">Ye password shopkeeper ko WhatsApp pe bhej do. Pehli baar login karte hi wo naya password set karega.</p>
     <div class="row mt12">
       <button type="button" class="btn grow" data-kirana="total">Dukaanein dekho</button>
@@ -613,6 +617,7 @@ async function resetShopPassword() {
         <div class="pass">${esc(data.temp_password)}</div>
       </div>
       <button type="button" class="btn btn-sm mb12" id="copyResetPass">📋 Copy karo</button>
+      <a class="btn btn-outline btn-sm mb12" href="${esc(waLink(s.phone, `Dukaan: ${s.name}\nLogin email: ${data.owner_email}\nNaya temporary password: ${data.temp_password}\n\nPehli baar login karke naya password set karna hai.`))}" target="_blank" rel="noopener">💬 WhatsApp pe bhej do</a>
     `;
     $("copyResetPass").onclick = async () => {
       try { await navigator.clipboard.writeText(data.temp_password); toast("Copy ho gaya ✓"); }
@@ -812,6 +817,7 @@ async function deleteCatalogItem(id) {
 function bindViewEvents() {
   const v = $("view");
 
+  // Dashboard category cards
   v.querySelectorAll("[data-go]").forEach((el) => {
     el.onclick = () => go(el.dataset.go);
   });
@@ -819,6 +825,7 @@ function bindViewEvents() {
     el.onclick = () => toast(`${el.dataset.locked} abhi nahi bana. Jald aa raha hai.`);
   });
 
+  // Kirana option cards + back buttons
   v.querySelectorAll("[data-kirana]").forEach((el) => {
     el.onclick = () => {
       const k = el.dataset.kirana;
@@ -846,6 +853,7 @@ function bindViewEvents() {
     };
   });
 
+  // Add shop form
   const nameInp = $("shName");
   const codeInp = $("shCode");
   if (nameInp && codeInp && !nameInp.dataset.bound) {
@@ -860,6 +868,7 @@ function bindViewEvents() {
   const createBtn = $("createShopBtn");
   if (createBtn) createBtn.onclick = createShop;
 
+  // List search + filters
   const searchInp = $("shopSearch");
   if (searchInp) {
     searchInp.oninput = () => {
@@ -874,6 +883,7 @@ function bindViewEvents() {
     b.onclick = () => { state.listFilter = b.dataset.lfilter; render(); };
   });
 
+  // Copy link
   v.querySelectorAll("[data-copy-link]").forEach((b) => {
     b.onclick = async () => {
       try { await navigator.clipboard.writeText(b.dataset.copyLink); toast("Link copy ho gaya ✓"); }
@@ -881,6 +891,7 @@ function bindViewEvents() {
     };
   });
 
+  // Manage
   v.querySelectorAll("[data-manage]").forEach((b) => {
     b.onclick = () => {
       state.manageShopId = b.dataset.manage;
@@ -929,6 +940,7 @@ function bindViewEvents() {
   const unsuspendBtn = $("unsuspendBtn");
   if (unsuspendBtn) unsuspendBtn.onclick = () => setShopStatus("active");
 
+  // Catalog
   const addCatItemBtn = $("addCatItemBtn");
   if (addCatItemBtn) addCatItemBtn.onclick = () => openCatalogModal(null);
   v.querySelectorAll("[data-cat-edit]").forEach((b) => {
@@ -939,5 +951,12 @@ function bindViewEvents() {
   });
   v.querySelectorAll("[data-cat-del]").forEach((b) => {
     b.onclick = () => deleteCatalogItem(b.dataset.catDel);
+  });
+}
+
+// PWA service worker registration
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
   });
 }
