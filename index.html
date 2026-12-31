@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16a34a">
+  <title>Apna Kirana Store</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-customer">
+
+  <!-- Loading -->
+  <div id="loading" class="center-screen">
+    <div class="spinner"></div>
+    <p class="muted">Dukaan khul rahi hai...</p>
+  </div>
+
+  <!-- Fatal error (setup baaki / galat link) -->
+  <div id="fatal" class="center-screen hidden">
+    <div class="fatal-box">
+      <div class="big-emoji">🏪</div>
+      <h2 id="fatalTitle">Kuch galat hua</h2>
+      <p id="fatalMsg" class="muted"></p>
+    </div>
+  </div>
+
+  <!-- Main app -->
+  <div id="main" class="customer-wrap hidden">
+    <header class="c-header">
+      <div class="c-head-top">
+        <div>
+          <div id="shopName" class="c-shop-name">Dukaan</div>
+          <span id="openBadge" class="badge badge-green">Khuli hai</span>
+        </div>
+        <button id="langBtn" class="lang-btn" type="button">EN</button>
+      </div>
+      <div class="c-search">
+        <span>🔍</span>
+        <input id="searchInput" type="search" placeholder="Item khojo..." autocomplete="off">
+      </div>
+    </header>
+
+    <div id="closedBanner" class="c-banner hidden">🔒 Dukaan abhi band hai — abhi order nahi ho sakta.</div>
+
+    <div id="chips" class="chips"></div>
+    <main id="itemsList" class="c-items"></main>
+
+    <div id="cartBar" class="cart-bar hidden">
+      <div class="cart-info">
+        <span id="cartCount">0 item</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <button id="showBillBtn" class="btn btn-primary" type="button">Bill dekho →</button>
+    </div>
+
+    <!-- Bill page -->
+    <section id="billView" class="sheet hidden">
+      <div class="sheet-inner">
+        <div class="sheet-head">
+          <button id="billBack" class="btn btn-ghost btn-sm" type="button">← Wapas</button>
+          <h2>Bill</h2>
+        </div>
+        <div id="billBody" class="sheet-body"></div>
+      </div>
+    </section>
+
+    <!-- Order done screen -->
+    <section id="doneView" class="done-view hidden"></section>
+  </div>
+
+  <script type="module" src="js/customer.js"></script>
+</body>
+</html>
