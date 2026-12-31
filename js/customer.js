@@ -568,7 +568,6 @@ function showDone(order, name, phone, clientTotal) {
         <div class="bill-lines">${linesHtml}</div>
         <div class="bill-total"><span>${esc(t("total"))}</span><span>${money(total)}</span></div>
       </div>
-      <a class="btn btn-primary btn-lg btn-block mt16" href="${waShareUrl}" target="_blank" rel="noopener">📲 ${esc(t("waBill"))}</a>
       <button class="btn btn-outline btn-block mt12" id="moreOrderBtn" type="button">${esc(t("moreOrder"))}</button>
     </div>
   `;
