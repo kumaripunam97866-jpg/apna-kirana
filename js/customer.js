@@ -14,7 +14,7 @@ const state = {
   shop: null,
   items: [],
   itemMap: new Map(),
-  cart: {},
+  cart: {}, // { shop_item_id: qty }
   lang: "hi",
   category: "All",
   search: "",
@@ -135,6 +135,7 @@ async function init() {
     state.itemMap = new Map(state.items.map((i) => [i.id, i]));
     state.cartKey = "ak_cart_" + shop.shop_code;
 
+    // Saved cart wapas laao
     try {
       const saved = JSON.parse(localStorage.getItem(state.cartKey) || "{}");
       for (const [id, q] of Object.entries(saved || {})) {
@@ -142,6 +143,7 @@ async function init() {
       }
     } catch { /* ignore */ }
 
+    // Saved language
     const savedLang = localStorage.getItem("ak_lang");
     if (savedLang === "en" || savedLang === "hi") state.lang = savedLang;
 
@@ -162,7 +164,13 @@ async function init() {
       renderChips();
       renderItems();
       updateCartBar();
-      if (!$("billView").classList.contains("hidden")) renderBill();
+      if (!$("billView").classList.contains("hidden")) {
+        const _name = $("custName")?.value ?? "";
+        const _phone = $("custPhone")?.value ?? "";
+        renderBill();
+        if (_name) $("custName").value = _name;
+        if (_phone) $("custPhone").value = _phone;
+      }
     };
 
     $("searchInput").placeholder = t("search");
@@ -245,6 +253,7 @@ function renderItems() {
     return;
   }
 
+  // Category ke hisaab se group karo
   let html = "";
   let lastCat = null;
   if (state.category === "All") {
@@ -260,6 +269,7 @@ function renderItems() {
   }
   list.innerHTML = html;
 
+  // Button events (ek hi listener se)
   list.onclick = onItemClick;
 }
 
@@ -438,6 +448,7 @@ function renderBill() {
     </div>
   `;
 
+  // Phone me sirf digits
   const phoneInput = $("custPhone");
   phoneInput.addEventListener("input", () => {
     phoneInput.value = phoneInput.value.replace(/\D/g, "").slice(0, 10);
@@ -460,6 +471,7 @@ async function placeOrder() {
   const { lines, total } = cartLines();
   if (!lines.length) return showOrderErr(t("emptyCart"));
 
+  // Sirf item_id + qty jaata hai. Price database khud lagata hai.
   const payload = lines.map((l) => ({ item_id: l.item.id, qty: l.qty }));
 
   btn.disabled = true;
@@ -484,6 +496,7 @@ async function placeOrder() {
       return showOrderErr("Order nahi ho paya. Dobara try karo.");
     }
 
+    // Done screen dikhao
     showDone(data, name, phone, total);
   } catch (e) {
     console.error(e);
@@ -504,6 +517,7 @@ function showOrderErr(msg) {
 // DONE SCREEN
 // ============================================================
 function showDone(order, name, phone, clientTotal) {
+  // Cart khali
   state.cart = {};
   try { localStorage.removeItem(state.cartKey); } catch { /* ignore */ }
 
@@ -523,6 +537,7 @@ function showDone(order, name, phone, clientTotal) {
     )
     .join("");
 
+  // WhatsApp bill text
   const waText = [
     `*${state.shop.name}*`,
     `Order No: #${orderNo}`,
@@ -564,6 +579,7 @@ function showDone(order, name, phone, clientTotal) {
   $("moreOrderBtn").onclick = () => {
     $("doneView").classList.add("hidden");
     $("doneView").innerHTML = "";
+    // Dukaan ki latest open/closed status dobara lo
     refreshShopStatus();
     renderItems();
     updateCartBar();
@@ -584,3 +600,26 @@ async function refreshShopStatus() {
     }
   } catch { /* ignore */ }
 }
+
+// PWA install button
+let deferredInstallPromptCust = null;
+const installAppBtnCust = document.getElementById("installAppBtn");
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPromptCust = e;
+  if (installAppBtnCust) installAppBtnCust.classList.remove("hidden");
+});
+if (installAppBtnCust) {
+  installAppBtnCust.addEventListener("click", async () => {
+    if (!deferredInstallPromptCust) return;
+    deferredInstallPromptCust.prompt();
+    const { outcome } = await deferredInstallPromptCust.userChoice;
+    deferredInstallPromptCust = null;
+    installAppBtnCust.classList.add("hidden");
+    if (outcome === "accepted") toast("App install ho gaya ✓");
+  });
+}
+window.addEventListener("appinstalled", () => {
+  deferredInstallPromptCust = null;
+  if (installAppBtnCust) installAppBtnCust.classList.add("hidden");
+});
