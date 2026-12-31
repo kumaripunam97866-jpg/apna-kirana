@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e1b4b">
+  <title>Admin - Apna Kirana Store</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-admin">
+
+  <!-- Loading -->
+  <div id="loading" class="center-screen">
+    <div class="spinner"></div>
+    <p class="muted">Login check ho raha hai...</p>
+  </div>
+
+  <!-- Login -->
+  <div id="loginScreen" class="login-wrap hidden">
+    <div class="card login-card">
+      <div class="login-logo">🛡️</div>
+      <div class="login-title">Admin Login</div>
+      <div class="login-sub">Sirf platform ke maalik ke liye</div>
+      <div class="field">
+        <label class="label" for="loginEmail">Email</label>
+        <input class="input" id="loginEmail" type="email" autocomplete="username" placeholder="admin@email.com">
+      </div>
+      <div class="field">
+        <label class="label" for="loginPass">Password</label>
+        <input class="input" id="loginPass" type="password" autocomplete="current-password" placeholder="Password">
+      </div>
+      <div id="loginErr" class="err-box hidden"></div>
+      <button id="loginBtn" class="btn btn-primary btn-block btn-lg" type="button">Login karo</button>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div id="adminShell" class="admin-shell hidden">
+    <aside class="sidebar">
+      <div class="brand">🏪 Apna Kirana</div>
+      <div class="sb-sub">ADMIN PANEL</div>
+      <button type="button" class="side-link" data-nav="dashboard">📊 Dashboard</button>
+      <button type="button" class="side-link" data-nav="catalog">📒 Catalog</button>
+      <div class="spacer"></div>
+      <button type="button" class="side-link" id="logoutBtn">🚪 Logout</button>
+    </aside>
+    <main class="admin-main">
+      <div id="view"></div>
+    </main>
+  </div>
+
+  <div id="modalRoot"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
